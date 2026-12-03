@@ -1,0 +1,90 @@
+<div class="row justify-content-center my-4">
+  <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+    @if (usuario) {
+      <div class="card shadow-sm border-light-subtle rounded-3 overflow-hidden">
+        <div class="card-header text-white text-center py-4" style="background-color: #1b4332">
+          <div
+            class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center mb-2 shadow-sm"
+            style="width: 72px; height: 72px"
+          >
+            <i class="bi bi-person-fill fs-1"></i>
+          </div>
+          <h3 class="fw-bold mb-1">{{ usuario.nombres }} {{ usuario.apellidos }}</h3>
+          <span class="badge rounded-pill bg-light text-success fw-semibold px-3 py-1">
+            <i class="bi bi-shield-check me-1"></i>{{ usuario.rol }}
+          </span>
+        </div>
+
+        <div class="card-body p-4">
+          <h5 class="fw-bold text-secondary small text-uppercase mb-3">Información de la cuenta</h5>
+
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item px-0 py-3 d-flex align-items-center gap-3">
+              <div class="bg-light rounded-2 p-2 text-success">
+                <i class="bi bi-person-vcard fs-5"></i>
+              </div>
+              <div>
+                <div class="small text-secondary">Nombre completo</div>
+                <div class="fw-semibold text-dark">
+                  {{ usuario.nombres }} {{ usuario.apellidos }}
+                </div>
+              </div>
+            </li>
+
+            <li class="list-group-item px-0 py-3 d-flex align-items-center gap-3">
+              <div class="bg-light rounded-2 p-2 text-success">
+                <i class="bi bi-envelope-fill fs-5"></i>
+              </div>
+              <div>
+                <div class="small text-secondary">Correo electrónico</div>
+                <div class="fw-semibold text-dark">{{ usuario.correo }}</div>
+              </div>
+            </li>
+
+            @if (usuario.telefono) {
+              <li class="list-group-item px-0 py-3 d-flex align-items-center gap-3">
+                <div class="bg-light rounded-2 p-2 text-success">
+                  <i class="bi bi-telephone-fill fs-5"></i>
+                </div>
+                <div>
+                  <div class="small text-secondary">Teléfono</div>
+                  <div class="fw-semibold text-dark">{{ usuario.telefono }}</div>
+                </div>
+              </li>
+            }
+
+            <li class="list-group-item px-0 py-3 d-flex align-items-center gap-3">
+              <div class="bg-light rounded-2 p-2 text-success">
+                <i class="bi bi-calendar-check-fill fs-5"></i>
+              </div>
+              <div>
+                <div class="small text-secondary">Miembro desde</div>
+                <div class="fw-semibold text-dark">
+                  {{ usuario.fecha_registro | date: 'longDate' }}
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="card-footer bg-light border-top-0 px-4 py-3 d-flex justify-content-between align-items-center"
+        >
+          <a routerLink="/" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Volver a reportes
+          </a>
+          <a routerLink="/nuevo-reporte" class="btn btn-success btn-sm fw-semibold">
+            <i class="bi bi-plus-lg me-1"></i> Nuevo reporte
+          </a>
+        </div>
+      </div>
+    } @else {
+      <div class="text-center py-5 text-muted">
+        <div class="spinner-border text-success mb-2" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mb-0">Cargando datos del perfil...</p>
+      </div>
+    }
+  </div>
+</div>

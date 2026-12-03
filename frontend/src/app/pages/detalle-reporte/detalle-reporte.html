@@ -1,0 +1,160 @@
+<div class="row justify-content-center my-3">
+  <div class="col-12 col-lg-9">
+    <div class="mb-3">
+      <a routerLink="/" class="btn btn-outline-success btn-sm fw-medium">
+        <i class="bi bi-arrow-left me-1"></i> Volver al listado
+      </a>
+    </div>
+
+    @if (reporte) {
+      <div class="card shadow-sm border-light-subtle rounded-3 overflow-hidden">
+        @if (reporte.evidencias.length > 0) {
+          <img
+            [src]="obtenerUrlImagen(reporte.evidencias[0].ruta_archivo)"
+            alt="Evidencia del reporte"
+            [title]="reporte.direccion"
+            class="card-img-top object-fit-cover"
+            style="max-height: 420px"
+          />
+        }
+
+        <div class="card-body p-4 p-md-5">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span
+              class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2"
+            >
+              {{ reporte.estado.nombre }}
+            </span>
+            <span
+              class="badge rounded-pill px-3 py-2"
+              [class.bg-success-subtle]="reporte.nivel_urgencia.toLowerCase() === 'baja'"
+              [class.text-success-emphasis]="reporte.nivel_urgencia.toLowerCase() === 'baja'"
+              [class.bg-warning-subtle]="reporte.nivel_urgencia.toLowerCase() === 'media'"
+              [class.text-warning-emphasis]="reporte.nivel_urgencia.toLowerCase() === 'media'"
+              [class.bg-danger-subtle]="reporte.nivel_urgencia.toLowerCase() === 'urgente'"
+              [class.text-danger-emphasis]="reporte.nivel_urgencia.toLowerCase() === 'urgente'"
+            >
+              Urgencia: {{ reporte.nivel_urgencia }}
+            </span>
+          </div>
+
+          <h2 class="fw-bold mb-4" style="color: #1b4332">
+            {{ reporte.tipo_residuo.nombre }} - {{ reporte.distrito.nombre }}
+          </h2>
+
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-6">
+              <div class="p-3 bg-light rounded-3 h-100">
+                <div class="small text-secondary mb-1">
+                  <i class="bi bi-map-fill text-success me-1"></i> Distrito
+                </div>
+                <div class="fw-semibold text-dark">{{ reporte.distrito.nombre }}</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="p-3 bg-light rounded-3 h-100">
+                <div class="small text-secondary mb-1">
+                  <i class="bi bi-geo-alt-fill text-danger me-1"></i> Dirección
+                </div>
+                <div class="fw-semibold text-dark">{{ reporte.direccion }}</div>
+              </div>
+            </div>
+
+            @if (reporte.referencia_visual) {
+              <div class="col-12 col-md-6">
+                <div class="p-3 bg-light rounded-3 h-100">
+                  <div class="small text-secondary mb-1">
+                    <i class="bi bi-signpost-split-fill text-primary me-1"></i> Referencia
+                  </div>
+                  <div class="fw-semibold text-dark">{{ reporte.referencia_visual }}</div>
+                </div>
+              </div>
+            }
+
+            @if (reporte.toneladas_estimadas) {
+              <div class="col-12 col-md-6">
+                <div class="p-3 bg-light rounded-3 h-100">
+                  <div class="small text-secondary mb-1">
+                    <i class="bi bi-truck text-warning me-1"></i> Toneladas estimadas
+                  </div>
+                  <div class="fw-semibold text-dark">{{ reporte.toneladas_estimadas }} t</div>
+                </div>
+              </div>
+            }
+
+            @if (reporte.fecha_reporte) {
+              <div class="col-12 col-md-6">
+                <div class="p-3 bg-light rounded-3 h-100">
+                  <div class="small text-secondary mb-1">
+                    <i class="bi bi-calendar-event-fill text-success me-1"></i> Fecha de reporte
+                  </div>
+                  <div class="fw-semibold text-dark">
+                    {{ reporte.fecha_reporte + 'Z' | date: 'medium' : 'America/Lima' }}
+                  </div>
+                </div>
+              </div>
+            }
+
+            <div class="col-12 col-md-6">
+              <div class="p-3 bg-light rounded-3 h-100">
+                <div class="small text-secondary mb-1">
+                  <i class="bi bi-person-fill text-secondary me-1"></i> Reportado por
+                </div>
+                <div class="fw-semibold text-dark">{{ reporte.autor || 'Anónimo' }}</div>
+              </div>
+            </div>
+          </div>
+
+          @if (
+            usuario?.rol?.toLowerCase() === 'administrador' ||
+            usuario?.rol?.toLowerCase() === 'admin'
+          ) {
+            <div class="card bg-light border-secondary-subtle mb-4">
+              <div class="card-body">
+                <label for="adminEstado" class="form-label fw-semibold text-dark mb-2">
+                  <i class="bi bi-shield-lock-fill text-primary me-1"></i>
+                  Cambiar estado (Administrador)
+                </label>
+                <div class="row g-2 align-items-center">
+                  <div class="col-12 col-sm-7 col-md-6">
+                    <select
+                      id="adminEstado"
+                      class="form-select"
+                      title="Nuevo estado"
+                      [(ngModel)]="nuevoEstadoId"
+                    >
+                      @for (e of estados; track e.id) {
+                        <option [ngValue]="e.id">{{ e.nombre }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="col-12 col-sm-auto">
+                    <button (click)="cambiarEstado()" class="btn btn-primary w-100">
+                      <i class="bi bi-check2-circle me-1"></i> Guardar estado
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (authService.estaAutenticado()) {
+            <div class="border-top pt-3 d-flex justify-content-end">
+              <button (click)="eliminarReporte()" class="btn btn-outline-danger">
+                <i class="bi bi-trash3-fill me-1"></i> Eliminar reporte
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="text-center py-5 text-muted">
+        <div class="spinner-border text-success mb-2" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mb-0">Cargando detalle del reporte...</p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: #1b4332">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/">
+        <span>🌱</span>
+        <span>Huellas Wanka</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarHuellas"
+        aria-controls="navbarHuellas"
+        aria-expanded="false"
+        aria-label="Alternar navegación"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarHuellas">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/">Reportes</a>
+          </li>
+
+          @if (authService.estaAutenticado()) {
+            <li class="nav-item">
+              <a routerLink="/nuevo-reporte" class="btn btn-success fw-semibold px-3">
+                <i class="bi bi-plus-lg me-1"></i> Nuevo Reporte
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/perfil">
+                <i class="bi bi-person-circle me-1"></i> Mi Perfil
+              </a>
+            </li>
+            <li class="nav-item">
+              <button (click)="salir()" class="btn btn-outline-light btn-sm ms-lg-1">
+                Cerrar sesión
+              </button>
+            </li>
+          } @else {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/login">Iniciar Sesión</a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/registro" class="btn btn-success fw-semibold px-3">Registrarse</a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container my-4">
+  <router-outlet />
+</main>
+
+<div
+  class="position-fixed top-0 end-0 p-3 d-flex flex-column gap-2"
+  style="z-index: 1080; max-width: 380px"
+  aria-live="polite"
+>
+  @for (a of notificaciones.avisos(); track a.id) {
+    <div
+      class="alert alert-dismissible fade show shadow d-flex align-items-center mb-0"
+      [class.alert-success]="a.tipo === 'exito'"
+      [class.alert-danger]="a.tipo === 'error'"
+      [class.alert-info]="a.tipo === 'info'"
+      role="alert"
+    >
+      <i
+        class="bi me-2 fs-5"
+        [class.bi-check-circle-fill]="a.tipo === 'exito'"
+        [class.bi-exclamation-triangle-fill]="a.tipo === 'error'"
+        [class.bi-info-circle-fill]="a.tipo === 'info'"
+      ></i>
+      <div class="flex-grow-1">{{ a.texto }}</div>
+      <button
+        type="button"
+        class="btn-close"
+        (click)="notificaciones.cerrar(a.id)"
+        aria-label="Cerrar"
+      ></button>
+    </div>
+  }
+</div>

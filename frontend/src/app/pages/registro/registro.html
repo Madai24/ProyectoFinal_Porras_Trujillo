@@ -1,0 +1,131 @@
+<div class="row justify-content-center my-4">
+  <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+    <div class="card shadow-sm border-light-subtle rounded-3">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <span class="fs-1">🌱</span>
+          <h2 class="fw-bold mt-2 mb-1" style="color: #1b4332">Crear Cuenta en Huellas Wanka</h2>
+          <p class="text-secondary small mb-0">Únete para reportar puntos críticos en Huancayo.</p>
+        </div>
+
+        @if (error) {
+          <div class="alert alert-danger d-flex align-items-center py-2" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <div>{{ error }}</div>
+          </div>
+        }
+
+        <form (ngSubmit)="registrar()" novalidate>
+          <div class="mb-3">
+            <label for="regNombres" class="form-label fw-medium">Nombres *</label>
+            <input
+              id="regNombres"
+              type="text"
+              class="form-control"
+              [(ngModel)]="nombres"
+              name="nombres"
+              maxlength="100"
+              placeholder="Ej. Juan Carlos"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="regApellidos" class="form-label fw-medium">Apellidos *</label>
+            <input
+              id="regApellidos"
+              type="text"
+              class="form-control"
+              [(ngModel)]="apellidos"
+              name="apellidos"
+              maxlength="100"
+              placeholder="Ej. Pérez Quispe"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="regCorreo" class="form-label fw-medium">Correo electrónico *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+              <input
+                id="regCorreo"
+                type="email"
+                class="form-control"
+                [(ngModel)]="correo"
+                name="correo"
+                placeholder="correo@ejemplo.com"
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="regTelefono" class="form-label fw-medium">Teléfono (opcional)</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
+              <input
+                id="regTelefono"
+                type="tel"
+                class="form-control"
+                [(ngModel)]="telefono"
+                name="telefono"
+                maxlength="15"
+                placeholder="Ej. 987654321"
+              />
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label for="regPassword" class="form-label fw-medium">Contraseña *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+              <input
+                id="regPassword"
+                type="password"
+                class="form-control"
+                [(ngModel)]="password"
+                name="password"
+                placeholder="********"
+              />
+            </div>
+          </div>
+
+          <ul class="list-unstyled small mb-1">
+            <li [class.text-success]="passwordLongitudOk" [class.text-danger]="!passwordLongitudOk">
+              <i
+                class="bi me-1"
+                [class.bi-check-circle-fill]="passwordLongitudOk"
+                [class.bi-x-circle-fill]="!passwordLongitudOk"
+              ></i>
+              Entre {{ passwordMin }} y {{ passwordMax }} caracteres
+              @if (password.length > 0) {
+                <span class="fw-medium">(llevas {{ password.length }})</span>
+              }
+            </li>
+          </ul>
+          <div class="form-text mb-4">
+            No se exigen mayúsculas, números ni símbolos, pero te recomendamos usarlos.
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-success w-100 py-2 fw-semibold"
+            [disabled]="cargando"
+          >
+            @if (cargando) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Registrando...
+            } @else {
+              <i class="bi bi-person-plus-fill me-1"></i> Registrarse
+            }
+          </button>
+        </form>
+
+        <p class="text-center text-secondary small mt-4 mb-0">
+          ¿Ya tienes cuenta?
+          <a routerLink="/login" class="text-success fw-semibold text-decoration-none">
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
