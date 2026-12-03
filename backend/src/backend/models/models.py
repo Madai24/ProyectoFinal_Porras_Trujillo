@@ -1,4 +1,4 @@
-"""Modelos ORM mapeados exactamente a las tablas de HuellasWankaDB.sql."""
+"""Modelos ORM mapeados a las tablas de HuellasWankaDB (compatible con SQLite)."""
 from datetime import datetime
 from enum import Enum as PyEnum
 
@@ -86,7 +86,7 @@ class Usuario(Base):
     password_hash: Mapped[str] = mapped_column("PasswordHash", String(255), nullable=False)
     telefono: Mapped[str | None] = mapped_column("Telefono", String(15))
     fecha_registro: Mapped[datetime | None] = mapped_column(
-        "FechaRegistro", DateTime, server_default=text("GETDATE()")
+        "FechaRegistro", DateTime, server_default=text("CURRENT_TIMESTAMP")
     )
     activo: Mapped[bool] = mapped_column("Activo", Boolean, server_default=text("1"))
 
@@ -116,7 +116,7 @@ class Reporte(Base):
         "ToneladasEstimadas", Numeric(6, 2, asdecimal=False), server_default=text("0.00")
     )
     fecha_reporte: Mapped[datetime | None] = mapped_column(
-        "FechaReporte", DateTime, server_default=text("GETDATE()")
+        "FechaReporte", DateTime, server_default=text("CURRENT_TIMESTAMP")
     )
     fecha_actualizacion: Mapped[datetime | None] = mapped_column("FechaActualizacion", DateTime)
     activo: Mapped[bool] = mapped_column("Activo", Boolean, server_default=text("1"))
@@ -143,7 +143,7 @@ class Evidencia(Base):
         "TipoEvidencia", String(20), server_default=text("'Reporte'")
     )
     fecha_subida: Mapped[datetime | None] = mapped_column(
-        "FechaSubida", DateTime, server_default=text("GETDATE()")
+        "FechaSubida", DateTime, server_default=text("CURRENT_TIMESTAMP")
     )
 
     reporte: Mapped["Reporte"] = relationship(back_populates="evidencias")

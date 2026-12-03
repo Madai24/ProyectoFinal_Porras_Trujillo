@@ -1,34 +1,21 @@
-"""Conexión a la base de datos HuellasWankaDB (SQL Server) con SQLAlchemy 2.x.
-
-La estructura de tablas la define el script HuellasWankaDB.sql; la aplicación no crea ni altera tablas.
-"""
+"""Conexión a la base de datos SQLite (huellas_wanka.db) con SQLAlchemy 2.x."""
+from pathlib import Path
 from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-from backend.config import DB_DRIVER, DB_NAME, DB_PASSWORD, DB_SERVER, DB_USER
+BASE_DIR = Path(__file__).resolve().parents[2]
+DB_PATH = BASE_DIR / "huellas_wanka.db"
+SQLALCHEMY_DATABASE_URL = f"sqlite:///{DB_PATH}"
 
 
 class Base(DeclarativeBase):
     """Clase base de todos los modelos ORM."""
 
 
-def _construir_url() -> URL:
-    consulta = {"driver": DB_DRIVER}
-    if DB_USER:
-        return URL.create(
-            "mssql+pyodbc",
-            username=DB_USER,
-            password=DB_PASSWORD,
-            host=DB_SERVER,
-            database=DB_NAME,
-            query=consulta,
-        )
-    consulta["trusted_connection"] = "yes"
-    return URL.create("mssql+pyodbc", host=DB_SERVER, database=DB_NAME, query=consulta)
-
-
-engine = create_engine(_construir_url(), pool_pre_ping=True)
+engine = create_engine(
+    SQLALCHEMY_DATABASE_URL,
+    connect_args={"check_same_thread": False},
+)
 
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 

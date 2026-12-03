@@ -1,28 +1,74 @@
-<div class="auth-card">
-  <h2>Iniciar Sesión</h2>
-  <p>Ingresa con tu cuenta para gestionar reportes.</p>
+<div class="row justify-content-center my-4">
+  <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+    <div class="card shadow-sm border-light-subtle rounded-3">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <span class="fs-1">🌱</span>
+          <h2 class="fw-bold mt-2 mb-1" style="color: #1b4332">Iniciar Sesión</h2>
+          <p class="text-secondary small mb-0">Ingresa con tu cuenta para gestionar reportes.</p>
+        </div>
 
-  @if (error) {
-    <div class="alerta-error">{{ error }}</div>
-  }
+        @if (error) {
+          <div class="alert alert-danger d-flex align-items-center py-2" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <div>{{ error }}</div>
+          </div>
+        }
 
-  <form (ngSubmit)="iniciarSesion()" novalidate>
-    <label>Correo electrónico *</label>
-    <input
-      type="email"
-      [(ngModel)]="email"
-      name="email"
-      required
-      placeholder="correo@ejemplo.com"
-    />
+        <form (ngSubmit)="iniciarSesion()" novalidate>
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label fw-medium">Correo electrónico *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+              <input
+                id="loginEmail"
+                type="email"
+                class="form-control"
+                [(ngModel)]="email"
+                name="email"
+                required
+                placeholder="correo@ejemplo.com"
+              />
+            </div>
+          </div>
 
-    <label>Contraseña *</label>
-    <input type="password" [(ngModel)]="password" name="password" required placeholder="********" />
+          <div class="mb-4">
+            <label for="loginPassword" class="form-label fw-medium">Contraseña *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+              <input
+                id="loginPassword"
+                type="password"
+                class="form-control"
+                [(ngModel)]="password"
+                name="password"
+                required
+                placeholder="********"
+              />
+            </div>
+          </div>
 
-    <button type="submit" [disabled]="cargando">
-      {{ cargando ? 'Ingresando...' : 'Ingresar' }}
-    </button>
-  </form>
+          <button
+            type="submit"
+            class="btn btn-success w-100 py-2 fw-semibold"
+            [disabled]="cargando"
+          >
+            @if (cargando) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Ingresando...
+            } @else {
+              <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar
+            }
+          </button>
+        </form>
 
-  <p class="auth-link">¿Aún no tienes cuenta? <a routerLink="/registro">Regístrate aquí</a></p>
+        <p class="text-center text-secondary small mt-4 mb-0">
+          ¿Aún no tienes cuenta?
+          <a routerLink="/registro" class="text-success fw-semibold text-decoration-none">
+            Regístrate aquí
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
 </div>

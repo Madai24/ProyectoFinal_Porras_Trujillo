@@ -1,71 +1,149 @@
 @if (estadisticas) {
-  <section class="stats-grid">
-    <div class="stat-card">
-      <span class="stat-num">{{ estadisticas.total_reportes }}</span>
-      <span class="stat-label">Reportes Totales</span>
+  <section class="row g-3 mb-4">
+    <div class="col-12 col-sm-4">
+      <div class="card border-success-subtle bg-success-subtle text-center h-100 shadow-sm">
+        <div class="card-body py-3">
+          <div class="fs-2 fw-bold text-success">{{ estadisticas.total_reportes }}</div>
+          <div class="text-secondary small fw-medium">Reportes Totales</div>
+        </div>
+      </div>
     </div>
-    <div class="stat-card">
-      <span class="stat-num">{{ estadisticas.porcentaje_atendidos ?? 0 | number: '1.0-1' }}%</span>
-      <span class="stat-label">Atendidos</span>
+
+    <div class="col-12 col-sm-4">
+      <div class="card border-success-subtle bg-success-subtle text-center h-100 shadow-sm">
+        <div class="card-body py-3">
+          <div class="fs-2 fw-bold text-success">
+            {{ estadisticas.porcentaje_atendidos ?? 0 | number: '1.0-1' }}%
+          </div>
+          <div class="text-secondary small fw-medium">Atendidos</div>
+        </div>
+      </div>
     </div>
-    <div class="stat-card">
-      <span class="stat-num"
-        >{{ estadisticas.tiempo_promedio_atencion_horas ?? 0 | number: '1.0-1' }} h</span
-      >
-      <span class="stat-label">Tiempo Promedio</span>
+
+    <div class="col-12 col-sm-4">
+      <div class="card border-success-subtle bg-success-subtle text-center h-100 shadow-sm">
+        <div class="card-body py-3">
+          <div class="fs-2 fw-bold text-success">
+            {{ estadisticas.tiempo_promedio_atencion_horas ?? 0 | number: '1.0-1' }} h
+          </div>
+          <div class="text-secondary small fw-medium">Tiempo Promedio</div>
+        </div>
+      </div>
     </div>
   </section>
 }
 
-<section class="filtros-bar">
-  <select title="Filtrar por distrito" [(ngModel)]="filtroDistrito" (change)="cargarReportes()">
-    <option [ngValue]="undefined">Todos los distritos</option>
-    @for (d of distritos; track d.id) {
-      <option [ngValue]="d.id">{{ d.nombre }}</option>
-    }
-  </select>
+<section class="row g-2 align-items-center mb-4">
+  <div class="col-12 col-md-4">
+    <select
+      class="form-select"
+      title="Filtrar por distrito"
+      [(ngModel)]="filtroDistrito"
+      (change)="cargarReportes()"
+    >
+      <option [ngValue]="undefined">Todos los distritos</option>
+      @for (d of distritos; track d.id) {
+        <option [ngValue]="d.id">{{ d.nombre }}</option>
+      }
+    </select>
+  </div>
 
-  <select title="Filtrar por distrito" [(ngModel)]="filtroEstado" (change)="cargarReportes()">
-    <option [ngValue]="undefined">Todos los estados</option>
-    @for (e of estados; track e.id) {
-      <option [ngValue]="e.id">{{ e.nombre }}</option>
-    }
-  </select>
+  <div class="col-12 col-md-4">
+    <select
+      class="form-select"
+      title="Filtrar por estado"
+      [(ngModel)]="filtroEstado"
+      (change)="cargarReportes()"
+    >
+      <option [ngValue]="undefined">Todos los estados</option>
+      @for (e of estados; track e.id) {
+        <option [ngValue]="e.id">{{ e.nombre }}</option>
+      }
+    </select>
+  </div>
 
   @if (filtroDistrito || filtroEstado) {
-    <button (click)="limpiarFiltros()" class="btn-limpiar">Limpiar filtros</button>
+    <div class="col-12 col-md-auto">
+      <button (click)="limpiarFiltros()" class="btn btn-outline-secondary w-100">
+        <i class="bi bi-x-circle me-1"></i> Limpiar filtros
+      </button>
+    </div>
   }
 </section>
 
 @if (cargando) {
-  <p>Cargando reportes de Huancayo...</p>
+  <div class="text-center py-5 text-muted">
+    <div class="spinner-border text-success mb-2" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mb-0">Cargando reportes de Huancayo...</p>
+  </div>
 } @else if (reportes.length === 0) {
-  <div class="vacio">No hay reportes registrados con estos filtros.</div>
+  <div class="alert alert-light border text-center py-5 text-muted rounded-3">
+    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+    No hay reportes registrados con estos filtros.
+  </div>
 } @else {
-  <div class="reportes-grid">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
     @for (rep of reportes; track rep.id) {
-      <article class="reporte-card">
-        @if (rep.evidencias.length > 0) {
-          <img
-            [src]="obtenerUrlImagen(rep.evidencias[0].ruta_archivo)"
-            alt="Foto del reporte"
-            [title]="rep.direccion"
-            class="reporte-img"
-          />
-        }
-        <div class="reporte-body">
-          <div class="badges">
-            <span class="badge estado">{{ rep.estado.nombre }}</span>
-            <span class="badge gravedad" [class]="rep.nivel_urgencia.toLowerCase()">
-              {{ rep.nivel_urgencia }}
-            </span>
+      <div class="col">
+        <article class="card h-100 shadow-sm border-light-subtle overflow-hidden">
+          @if (rep.evidencias.length > 0) {
+            <img
+              [src]="obtenerUrlImagen(rep.evidencias[0].ruta_archivo)"
+              alt="Foto del reporte"
+              [title]="rep.direccion"
+              class="card-img-top object-fit-cover"
+              style="height: 190px"
+            />
+          } @else {
+            <div
+              class="bg-light d-flex align-items-center justify-content-center text-muted"
+              style="height: 190px"
+            >
+              <i class="bi bi-image fs-1"></i>
+            </div>
+          }
+
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <span
+                class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle"
+              >
+                {{ rep.estado.nombre }}
+              </span>
+              <span
+                class="badge rounded-pill"
+                [class.bg-success-subtle]="rep.nivel_urgencia.toLowerCase() === 'baja'"
+                [class.text-success-emphasis]="rep.nivel_urgencia.toLowerCase() === 'baja'"
+                [class.bg-warning-subtle]="rep.nivel_urgencia.toLowerCase() === 'media'"
+                [class.text-warning-emphasis]="rep.nivel_urgencia.toLowerCase() === 'media'"
+                [class.bg-danger-subtle]="rep.nivel_urgencia.toLowerCase() === 'urgente'"
+                [class.text-danger-emphasis]="rep.nivel_urgencia.toLowerCase() === 'urgente'"
+              >
+                {{ rep.nivel_urgencia }}
+              </span>
+            </div>
+
+            <h5 class="card-title fw-bold text-dark mb-2">{{ rep.tipo_residuo.nombre }}</h5>
+
+            <p class="card-text text-secondary small mb-1">
+              <i class="bi bi-geo-alt-fill text-danger me-1"></i>
+              {{ rep.distrito.nombre }} - {{ rep.direccion }}
+            </p>
+            <p class="card-text text-secondary small mb-3">
+              <i class="bi bi-trash3-fill text-success me-1"></i>
+              {{ rep.tipo_residuo.nombre }}
+            </p>
+
+            <div class="mt-auto">
+              <a [routerLink]="['/reporte', rep.id]" class="btn btn-success btn-sm px-3 fw-medium">
+                Ver detalle <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
           </div>
-          <h3>{{ rep.tipo_residuo.nombre }}</h3>
-          <p class="ubicacion">📍 {{ rep.distrito.nombre }} - {{ rep.direccion }}</p>
-          <p class="residuo">🗑️ {{ rep.tipo_residuo.nombre }}</p>
-          <a [routerLink]="['/reporte', rep.id]" class="btn-ver">Ver detalle</a>
-        </div>
-      </article>
+        </article>
+      </div>
     }
   </div>
 }

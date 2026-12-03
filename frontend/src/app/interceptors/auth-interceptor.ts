@@ -1,7 +1,7 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const token = localStorage.getItem('huellas_token');
+  const token = typeof window !== 'undefined' ? localStorage.getItem('huellas_token') : null;
 
   if (token) {
     const authReq = req.clone({

@@ -5,7 +5,6 @@ src/backend/config.py
 src/backend/database.py
 src/backend/main.py
 src/backend/security.py
-src/backend/seed.py
 src/backend.egg-info/PKG-INFO
 src/backend.egg-info/SOURCES.txt
 src/backend.egg-info/dependency_links.txt

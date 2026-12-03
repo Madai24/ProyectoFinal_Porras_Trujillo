@@ -1,67 +1,160 @@
-<div class="form-card">
-  <h2>Nuevo Reporte Ambiental</h2>
-  <p>Registra un punto crítico de basura o desmonte en Huancayo.</p>
+<div class="row justify-content-center my-4">
+  <div class="col-12 col-md-9 col-lg-7">
+    <div class="card shadow-sm border-light-subtle rounded-3">
+      <div class="card-body p-4 p-md-5">
+        <div class="mb-4">
+          <h2 class="fw-bold mb-1" style="color: #1b4332">
+            <i class="bi bi-megaphone-fill text-success me-2"></i>Nuevo Reporte Ambiental
+          </h2>
+          <p class="text-secondary small mb-0">
+            Registra un punto crítico de basura o desmonte en Huancayo.
+          </p>
+        </div>
 
-  @if (error) {
-    <div class="alerta-error">{{ error }}</div>
-  }
+        @if (error) {
+          <div class="alert alert-danger d-flex align-items-center py-2" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <div>{{ error }}</div>
+          </div>
+        }
 
-  <form (ngSubmit)="enviarReporte()" novalidate>
-    <label>Distrito *</label>
-    <select title="Distrito" [(ngModel)]="distrito_id" name="distrito_id" required>
-      <option [ngValue]="undefined" disabled>Seleccione un distrito</option>
-      @for (d of distritos; track d.id) {
-        <option [ngValue]="d.id">{{ d.nombre }}</option>
-      }
-    </select>
+        <form (ngSubmit)="enviarReporte()" novalidate>
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6">
+              <label for="repDistrito" class="form-label fw-medium">Distrito *</label>
+              <select
+                id="repDistrito"
+                class="form-select"
+                title="Distrito"
+                [(ngModel)]="distrito_id"
+                name="distrito_id"
+                required
+              >
+                <option [ngValue]="undefined" disabled>Seleccione un distrito</option>
+                @for (d of distritos; track d.id) {
+                  <option [ngValue]="d.id">{{ d.nombre }}</option>
+                }
+              </select>
+            </div>
 
-    <label>Tipo de residuo *</label>
-    <select title="Tipo de residuo" [(ngModel)]="tipo_residuo_id" name="tipo_residuo_id" required>
-      <option [ngValue]="undefined" disabled>Seleccione tipo de residuo</option>
-      @for (t of tiposResiduo; track t.id) {
-        <option [ngValue]="t.id">{{ t.nombre }}</option>
-      }
-    </select>
+            <div class="col-12 col-md-6">
+              <label for="repTipoResiduo" class="form-label fw-medium">Tipo de residuo *</label>
+              <select
+                id="repTipoResiduo"
+                class="form-select"
+                title="Tipo de residuo"
+                [(ngModel)]="tipo_residuo_id"
+                name="tipo_residuo_id"
+                required
+              >
+                <option [ngValue]="undefined" disabled>Seleccione tipo de residuo</option>
+                @for (t of tiposResiduo; track t.id) {
+                  <option [ngValue]="t.id">{{ t.nombre }}</option>
+                }
+              </select>
+            </div>
+          </div>
 
-    <label>Nivel de gravedad *</label>
-    <select title="Nivel de gravedad" [(ngModel)]="nivel_gravedad" name="nivel_gravedad" required>
-      <option value="Baja">Baja</option>
-      <option value="Media">Media</option>
-      <option value="Urgente">Urgente</option>
-    </select>
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6">
+              <label for="repGravedad" class="form-label fw-medium">Nivel de gravedad *</label>
+              <select
+                id="repGravedad"
+                class="form-select"
+                title="Nivel de gravedad"
+                [(ngModel)]="nivel_gravedad"
+                name="nivel_gravedad"
+                required
+              >
+                <option value="Baja">Baja</option>
+                <option value="Media">Media</option>
+                <option value="Urgente">Urgente</option>
+              </select>
+            </div>
 
-    <label>Dirección exacta *</label>
-    <input
-      type="text"
-      [(ngModel)]="direccion"
-      name="direccion"
-      required
-      placeholder="Ej. Av. Ferrocarril y Jr. Piura"
-    />
+            <div class="col-12 col-md-6">
+              <label for="repToneladas" class="form-label fw-medium">
+                Toneladas estimadas (opcional)
+              </label>
+              <div class="input-group">
+                <input
+                  id="repToneladas"
+                  type="number"
+                  class="form-control"
+                  [(ngModel)]="toneladas"
+                  name="toneladas"
+                  min="0"
+                  max="9999.99"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+                <span class="input-group-text bg-light text-secondary">t</span>
+              </div>
+            </div>
+          </div>
 
-    <label>Referencia (opcional)</label>
-    <input
-      type="text"
-      [(ngModel)]="referencia"
-      name="referencia"
-      placeholder="Ej. Frente al parque..."
-    />
+          <div class="mb-3">
+            <label for="repDireccion" class="form-label fw-medium">Dirección exacta *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light">
+                <i class="bi bi-geo-alt-fill text-danger"></i>
+              </span>
+              <input
+                id="repDireccion"
+                type="text"
+                class="form-control"
+                [(ngModel)]="direccion"
+                name="direccion"
+                required
+                placeholder="Ej. Av. Ferrocarril y Jr. Piura"
+              />
+            </div>
+          </div>
 
-    <label>Toneladas estimadas (opcional)</label>
-    <input
-      type="number"
-      [(ngModel)]="toneladas"
-      name="toneladas"
-      min="0"
-      max="9999.99"
-      step="0.01"
-    />
+          <div class="mb-3">
+            <label for="repReferencia" class="form-label fw-medium">Referencia (opcional)</label>
+            <input
+              id="repReferencia"
+              type="text"
+              class="form-control"
+              [(ngModel)]="referencia"
+              name="referencia"
+              placeholder="Ej. Frente al parque..."
+            />
+          </div>
 
-    <label>Fotografía de evidencia (JPG, PNG o WebP, máx. 5 MB)</label>
-    <input type="file" title="Subir fotografía" accept="image/jpeg,image/png,image/webp" (change)="onFileChange($event)" />
+          <div class="mb-4">
+            <label for="repEvidencia" class="form-label fw-medium">
+              <i class="bi bi-camera-fill text-success me-1"></i>
+              Fotografía de evidencia (JPG, PNG o WebP, máx. 5 MB)
+            </label>
+            <input
+              id="repEvidencia"
+              type="file"
+              class="form-control"
+              title="Subir fotografía"
+              accept="image/jpeg,image/png,image/webp"
+              (change)="onFileChange($event)"
+            />
+          </div>
 
-    <button type="submit" [disabled]="cargando">
-      {{ cargando ? 'Enviando reporte...' : 'Publicar Reporte' }}
-    </button>
-  </form>
+          <div class="d-flex flex-column flex-sm-row gap-2">
+            <a routerLink="/" class="btn btn-outline-secondary py-2 px-4"> Cancelar </a>
+            <button
+              type="submit"
+              class="btn btn-success py-2 px-4 fw-semibold flex-grow-1"
+              [disabled]="cargando"
+            >
+              @if (cargando) {
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                Enviando reporte...
+              } @else {
+                <i class="bi bi-send-fill me-1"></i> Publicar Reporte
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 </div>
